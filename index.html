@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوج بلس للزهور والهدايا | Awj Plus Flowers & Gifts</title>
+    
+    <!-- Google Fonts: Cairo for Arabic text, Playfair Display for elegant headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#f8c8d8',     // Soft rose pink
+                            darkpink: '#d18b9f', // Deeper pink for hover states
+                            gold: '#d4af37',     // Elegant gold accent
+                            white: '#ffffff',
+                            light: '#fafafa',    // Off-white background
+                            text: '#4a4a4a',     // Soft dark gray for readable text
+                            heading: '#2d2d2d'   // Darker gray for headings
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)',
+                        'gold': '0 4px 14px 0 rgba(212, 175, 55, 0.39)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fafafa;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Force Arabic font for specific elements even if general is serif */
+        .ar-heading {
+             font-family: 'Cairo', sans-serif;
+             font-weight: 700;
+        }
+
+        /* Hero Background with Overlay */
+        .hero-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(248, 200, 216, 0.4)), url('https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Smooth reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle scale on hover for product cards */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Elegant button hover effects */
+        .btn-gold {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #d4af37, #b5952f);
+        }
+        .btn-gold:hover {
+            box-shadow: 0 4px 14px 0 rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            transition: all 0.3s ease;
+        }
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px 0 rgba(37, 211, 102, 0.4);
+        }
+
+        /* Decorative floral element */
+        .floral-border {
+            position: relative;
+        }
+        .floral-border::after {
+            content: '✿';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            font-size: 1.5rem;
+        }
+        
+        /* Glassmorphism effect for navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="text-center">
+                        <h1 class="text-2xl md:text-3xl font-bold text-brand-heading serif-font tracking-wider">Awj Plus</h1>
+                        <p class="text-xs text-brand-gold tracking-widest ar-heading">أوج بلس للزهور</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 space-x-reverse items-center">
+                    <a href="#home" class="text-brand-text hover:text-brand-gold transition duration-300 font-semibold text-lg">الرئيسية</a>
+                    <a href="#collection" class="text-brand-text hover:text-brand-gold transition duration-300 font-semibold text-lg">تشكيلتنا</a>
+                    <a href="#about" class="text-brand-text hover:text-brand-gold transition duration-300 font-semibold text-lg">من نحن</a>
+                    <a href="#contact" class="text-brand-text hover:text-brand-gold transition duration-300 font-semibold text-lg">تواصل معنا</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-heading hover:text-brand-gold focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md absolute w-full border-b border-brand-pink shadow-soft">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center">
+                <a href="#home" class="block px-3 py-3 text-brand-text hover:text-brand-gold hover:bg-brand-light rounded-md font-semibold text-lg mobile-link">الرئيسية</a>
+                <a href="#collection" class="block px-3 py-3 text-brand-text hover:text-brand-gold hover:bg-brand-light rounded-md font-semibold text-lg mobile-link">تشكيلتنا</a>
+                <a href="#about" class="block px-3 py-3 text-brand-text hover:text-brand-gold hover:bg-brand-light rounded-md font-semibold text-lg mobile-link">من نحن</a>
+                <a href="#contact" class="block px-3 py-3 text-brand-text hover:text-brand-gold hover:bg-brand-light rounded-md font-semibold text-lg mobile-link">تواصل معنا</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative hero-bg min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-4 text-center z-10">
+            <div class="reveal max-w-3xl mx-auto bg-white/60 backdrop-blur-sm p-8 md:p-12 rounded-[2rem] shadow-soft border border-white/50">
+                <span class="block text-brand-gold text-lg md:text-xl mb-4 font-semibold tracking-wider">مرحباً بكم في</span>
+                <h2 class="text-5xl md:text-7xl font-bold text-brand-heading mb-4 serif-font">أوج بلس</h2>
+                <h3 class="text-2xl md:text-3xl text-brand-darkpink mb-6 ar-heading">للزهور والهدايا الفاخرة</h3>
+                <p class="text-brand-text text-lg md:text-xl mb-10 leading-relaxed max-w-2xl mx-auto">
+                    نصنع لحظات لا تُنسى من خلال تنسيقات الزهور الأنيقة والهدايا الفريدة. لمسة من الجمال لكل مناسبة في جدة.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#collection" class="btn-gold text-white px-8 py-3 rounded-full text-lg font-semibold shadow-gold inline-flex items-center justify-center">
+                        <span>تصفح التشكيلة</span>
+                        <i class="fas fa-arrow-left mr-2 text-sm"></i>
+                    </a>
+                    <a href="https://wa.me/966573934915" target="_blank" class="btn-whatsapp text-white px-8 py-3 rounded-full text-lg font-semibold inline-flex items-center justify-center">
+                        <span>اطلب الآن</span>
+                        <i class="fab fa-whatsapp mr-2 text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative element at bottom of hero -->
+        <div class="absolute bottom-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-[50px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,120.44,192.4,110.4,236.7,103.22,279.7,85.12,321.39,56.44Z" fill="#fafafa"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Featured Collection Section -->
+    <section id="collection" class="py-20 md:py-32 bg-brand-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal floral-border pb-6">
+                <span class="text-brand-gold font-semibold tracking-wider text-sm md:text-base">تشكيلتنا المميزة</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-heading mt-2 ar-heading">إبداعات أوج بلس</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-soft reveal">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="باقة ورد جوري أحمر" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-brand-darkpink px-3 py-1 rounded-full text-sm font-semibold">
+                            الأكثر مبيعاً
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold text-brand-heading mb-2 ar-heading">باقة الحب الأبدي</h3>
+                        <p class="text-brand-text mb-4 text-sm">تنسيق فاخر من الجوري الأحمر مع لمسات من الأوكالبتوس</p>
+                        <a href="https://wa.me/966573934915?text=مرحباً، أود الاستفسار عن 'باقة الحب الأبدي'" target="_blank" class="inline-block border-2 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white px-6 py-2 rounded-full font-semibold transition-colors duration-300">
+                            اطلب عبر الواتساب
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-soft reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="صندوق هدايا مع زهور" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold text-brand-heading mb-2 ar-heading">صندوق أوج الملكي</h3>
+                        <p class="text-brand-text mb-4 text-sm">صندوق هدايا أنيق مدمج مع تنسيق زهور بألوان الباستيل الناعمة</p>
+                        <a href="https://wa.me/966573934915?text=مرحباً، أود الاستفسار عن 'صندوق أوج الملكي'" target="_blank" class="inline-block border-2 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white px-6 py-2 rounded-full font-semibold transition-colors duration-300">
+                            اطلب عبر الواتساب
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-soft reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523688881242-b5b82fb993d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="تنسيق زهور بيضاء ووردية" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold text-brand-heading mb-2 ar-heading">باقة النقاء</h3>
+                        <p class="text-brand-text mb-4 text-sm">مزيج ساحر من الزنابق البيضاء والورود الزهرية الفاتحة</p>
+                        <a href="https://wa.me/966573934915?text=مرحباً، أود الاستفسار عن 'باقة النقاء'" target="_blank" class="inline-block border-2 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white px-6 py-2 rounded-full font-semibold transition-colors duration-300">
+                            اطلب عبر الواتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                 <p class="text-brand-text mb-4">نصمم باقات وهدايا مخصصة حسب طلبك ومناسبتك.</p>
+                 <a href="#contact" class="text-brand-darkpink font-bold hover:text-brand-gold transition-colors inline-flex items-center">
+                     تواصل معنا للتفاصيل <i class="fas fa-arrow-left mr-2 text-sm"></i>
+                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Location Section -->
+    <section id="about" class="py-20 bg-white relative overflow-hidden">
+        <!-- Decorative subtle background shapes -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-pink rounded-full mix-blend-multiply filter blur-3xl opacity-30 transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-gold rounded-full mix-blend-multiply filter blur-3xl opacity-10 transform -translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Text Content -->
+                <div class="lg:w-1/2 reveal">
+                    <div class="floral-border pb-6 mb-6 inline-block">
+                        <span class="text-brand-gold font-semibold tracking-wider">قصتنا</span>
+                        <h2 class="text-3xl md:text-5xl font-bold text-brand-heading mt-2 ar-heading">شغف العناية بأدق التفاصيل</h2>
+                    </div>
+                    <p class="text-brand-text text-lg mb-6 leading-relaxed">
+                        في <strong>أوج بلس</strong>، نؤمن بأن كل زهرة تروي قصة، وكل هدية تحمل مشاعر صادقة. نحن بوتيك متخصص في تنسيق الزهور وتجهيز الهدايا الفاخرة، نسعى دائمًا لتقديم تصاميم عصرية ولمسات فنية تليق بمناسباتكم السعيدة.
+                    </p>
+                    <p class="text-brand-text text-lg mb-8 leading-relaxed">
+                        سواء كنت تبحث عن باقة رومانسية، أو هدية تخرج، أو تنسيق لمناسبة خاصة، فريقنا المبدع هنا لتحويل رؤيتك إلى واقع مبهر يفوق التوقعات.
+                    </p>
+                    
+                    <div class="flex items-center text-brand-heading mb-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center ml-4 text-brand-gold shadow-sm">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg ar-heading">موقعنا</h4>
+                            <p class="text-brand-text">جدة، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-brand-heading">
+                         <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center ml-4 text-brand-gold shadow-sm">
+                            <i class="fas fa-star text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg ar-heading">جودة مضمونة</h4>
+                            <p class="text-brand-text">نختار أجود أنواع الزهور الطازجة يومياً</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Collage -->
+                <div class="lg:w-1/2 relative reveal">
+                    <div class="grid grid-cols-2 gap-4 relative z-10">
+                        <img src="https://images.unsplash.com/photo-1508784411316-02b8cd4d3a3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تنسيق زهور" class="rounded-[2rem] w-full h-64 object-cover shadow-lg transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1490750967868-88cb4ecb07cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="زهور بيضاء" class="rounded-[2rem] w-full h-64 object-cover shadow-lg">
+                    </div>
+                    <!-- Accent decorative frame -->
+                    <div class="absolute -inset-4 border-2 border-brand-gold rounded-[2.5rem] -z-10 transform translate-x-4 translate-y-4 opacity-50"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 bg-brand-pink/20 relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto bg-white rounded-[3rem] shadow-xl p-8 md:p-16 reveal border border-white">
+                <div class="text-center mb-12">
+                    <i class="fas fa-envelope-open-text text-4xl text-brand-gold mb-4"></i>
+                    <h2 class="text-3xl md:text-5xl font-bold text-brand-heading mb-4 ar-heading">نسعد بتواصلكم</h2>
+                    <p class="text-brand-text text-lg">نحن هنا للإجابة على استفساراتكم وتلقي طلباتكم بكل حب. تواصلوا معنا عبر القنوات التالية:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- WhatsApp Contact -->
+                    <a href="https://wa.me/966573934915" target="_blank" class="group flex flex-col items-center justify-center p-8 rounded-3xl bg-[#f0fdf4] hover:bg-[#dcfce7] transition-colors duration-300 border border-[#bbf7d0]">
+                        <div class="w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">واتساب</h3>
+                        <p class="text-gray-600 text-center mb-4 dir-ltr" dir="ltr">+966 57 393 4915</p>
+                        <span class="text-[#128C7E] font-semibold text-sm group-hover:underline">محادثة مباشرة</span>
+                    </a>
+
+                    <!-- Email Contact -->
+                    <a href="mailto:awj.plus.store.s@gmail.com" class="group flex flex-col items-center justify-center p-8 rounded-3xl bg-brand-light hover:bg-gray-100 transition-colors duration-300 border border-gray-200">
+                        <div class="w-16 h-16 bg-brand-heading text-white rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-heading mb-2">البريد الإلكتروني</h3>
+                        <p class="text-brand-text text-center mb-4 text-sm font-sans break-all">awj.plus.store.s@gmail.com</p>
+                        <span class="text-brand-heading font-semibold text-sm group-hover:underline">إرسال رسالة</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-heading text-white py-12 border-t-4 border-brand-gold">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
+                
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="text-2xl font-bold text-brand-gold mb-4 serif-font">Awj Plus</h3>
+                    <p class="text-gray-300 mb-4 max-w-sm mx-auto md:mx-0">
+                        أوج بلس للزهور والهدايا. نصنع الجمال ونرسم الابتسامة في مدينة جدة، المملكة العربية السعودية.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4 space-x-reverse text-xl">
+                        <a href="#" class="text-gray-300 hover:text-brand-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-brand-gold transition-colors"><i class="fab fa-snapchat-ghost"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-brand-gold transition-colors"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-white ar-heading">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-brand-gold transition-colors">الرئيسية</a></li>
+                        <li><a href="#collection" class="text-gray-300 hover:text-brand-gold transition-colors">تشكيلتنا المميزة</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-brand-gold transition-colors">عن أوج بلس</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-white ar-heading">معلومات التواصل</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center justify-center md:justify-start">
+                            <i class="fas fa-map-marker-alt text-brand-gold ml-2 w-5"></i>
+                            جدة، المملكة العربية السعودية
+                        </li>
+                        <li class="flex items-center justify-center md:justify-start">
+                            <i class="fas fa-phone text-brand-gold ml-2 w-5"></i>
+                            <span dir="ltr">+966 57 393 4915</span>
+                        </li>
+                        <li class="flex items-center justify-center md:justify-start">
+                            <i class="fas fa-envelope text-brand-gold ml-2 w-5"></i>
+                            <span class="font-sans text-sm">awj.plus.store.s@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; <span id="year"></span> أوج بلس للزهور والهدايا. جميع الحقوق محفوظة.</p>
+                <p class="mt-2 md:mt-0 text-xs">صُمم بكل <i class="fas fa-heart text-brand-darkpink mx-1"></i> للجمال</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactivity Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                // Change icon based on state
+                const icon = btn.querySelector('i');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.querySelector('i').classList.remove('fa-times');
+                    btn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            // Navbar style on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                    navbar.classList.replace('py-0', 'py-1'); // Subtle shrink if needed, handled by h-20 though
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+
+            // Scroll Reveal Animation Function
+            function revealElements() {
+                var reveals = document.querySelectorAll(".reveal");
+                
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    var elementVisible = 100; // how many px element should be visible before reveal
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            
+            // Trigger once on load
+            revealElements();
+            
+            // Trigger on scroll
+            window.addEventListener("scroll", revealElements);
+
+            // Smooth scrolling for anchor links (fallback for browsers not supporting scroll-behavior: smooth in CSS)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
